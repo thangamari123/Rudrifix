@@ -6,8 +6,12 @@ import App from './App'
 import './index.css'
 import ErrorBoundary from './ErrorBoundary'
 import ReactGA from "react-ga4"
+import Clarity from "@microsoft/clarity"
 
 ReactGA.initialize("G-V98DBZ9NRG")
+
+const CLARITY_PROJECT_ID = "yi2sujvs3f"
+Clarity.init(CLARITY_PROJECT_ID)
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
