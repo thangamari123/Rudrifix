@@ -8,6 +8,7 @@ import { useInView } from '../hooks/useInView'
 const projects = [
   {
     id: 1,
+    slug: 'rspl-internet',
     category: 'Tech & SaaS',
     title: 'RSPL Internet Services',
     desc: 'A high-performance digital portal for an Internet Service Provider. Designed for seamless plan browsing and quick customer onboarding.',
@@ -31,6 +32,7 @@ const projects = [
   },
   {
     id: 2,
+    slug: 'tooth-and-smile',
     category: 'Healthcare',
     title: 'Tooth & Smile Dental Clinic',
     desc: 'A modern, patient-focused website for a premier dental clinic. Features seamless online appointment booking and clear service overviews.',
@@ -54,6 +56,7 @@ const projects = [
   },
   {
     id: 3,
+    slug: 'rastime',
     category: 'E-Commerce',
     title: 'RasTime — Luxury Watches & Automatics',
     desc: 'High-end e-commerce destination for luxury timepieces, sports chronographs, and automatic watches with seamless checkout.',
@@ -77,6 +80,7 @@ const projects = [
   },
   {
     id: 4,
+    slug: 'veeraamtech',
     category: 'Hardware & B2B',
     title: 'VEERAAM TECH — LED Video Wall Solutions',
     desc: "Corporate portal for India's trusted LED display manufacturer, showcasing control rooms, digital signage, and lead capture systems.",
@@ -142,12 +146,14 @@ function ProjectCard({ project }) {
       {/* Card Content with matching theme background */}
       <div className={`p-4 sm:p-5 flex flex-col flex-1 ${project.cardBg}`}>
         <div className="flex items-start justify-between gap-2 mb-1.5">
-          <h3
-            className={`text-base sm:text-lg font-bold ${project.titleColor} transition-colors line-clamp-1`}
-            title={project.title}
-          >
-            {project.title}
-          </h3>
+          <Link to={`/projects/${project.slug}`} className="hover:opacity-80 transition-opacity">
+            <h3
+              className={`text-base sm:text-lg font-bold ${project.titleColor} transition-colors line-clamp-1`}
+              title={project.title}
+            >
+              {project.title}
+            </h3>
+          </Link>
         </div>
 
         <p className={`${project.descColor} text-xs sm:text-sm leading-relaxed mb-4 line-clamp-2 flex-1`}>

@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import SEO from '../components/SEO';
 import { Link } from 'react-router-dom';
-import { MapPin, Globe, Layout, Megaphone } from 'lucide-react';
+import { MapPin, Globe, Layout, Megaphone, Briefcase } from 'lucide-react';
 
 const sitemapData = [
   {
@@ -10,8 +10,28 @@ const sitemapData = [
     links: [
       { name: 'Home', href: '/' },
       { name: 'All Services', href: '/services' },
+      { name: 'Projects Portfolio', href: '/projects' },
       { name: 'Privacy Policy', href: '/privacy-policy' },
       { name: 'Terms & Conditions', href: '/terms-and-conditions' }
+    ]
+  },
+  {
+    category: 'Project Case Studies',
+    icon: <Briefcase className="text-blue-600 mb-4" size={32} />,
+    links: [
+      { name: 'Srinivasa Tour Operators', href: '/projects/srinivasa-tour' },
+      { name: 'KPS & Co. Logistics', href: '/projects/kps-logistics' },
+      { name: 'RasTime Luxury Watches', href: '/projects/rastime' },
+      { name: 'VEERAAM TECH LED Walls', href: '/projects/veeraamtech' },
+      { name: 'Doodo Designs Video Studio', href: '/projects/doodo-designs' },
+      { name: 'ZYNINFO Software Engineering', href: '/projects/zyninfo' },
+      { name: 'Aanandha Fertility Hospital', href: '/projects/aanandha-fertility' },
+      { name: 'Sairam Dental Care', href: '/projects/sairam-dental' },
+      { name: 'YES Wellness Studio', href: '/projects/yes-wellness-studio' },
+      { name: 'Tooth & Smile Dental Clinic', href: '/projects/tooth-and-smile' },
+      { name: 'RSPL Internet Services', href: '/projects/rspl-internet' },
+      { name: 'Arun Ortho Clinic', href: '/projects/arun-ortho' },
+      { name: 'Weldtech Solutions', href: '/projects/weldtech-solutions' }
     ]
   },
   {

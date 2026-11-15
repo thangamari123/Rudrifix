@@ -26,6 +26,7 @@ const HtmlSitemap = lazy(() => import('./pages/HtmlSitemap'))
 
 /* ── Work / Projects Page ── */
 const Projects = lazy(() => import('./pages/Projects'))
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'))
 
 /* ── Contact Page ── */
 const ContactPage = lazy(() => import('./pages/ContactPage'))
@@ -129,6 +130,7 @@ function App() {
             <Route path="/locations-directory" element={<LocalSeoIndex />} />
             <Route path="/location/:citySlug" element={<CityDirectory />} />
             <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:projectSlug" element={<ProjectDetail />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/services" element={<ServicesPage />} />
             
