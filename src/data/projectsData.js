@@ -15,7 +15,6 @@ import {
   Layers,
   Layout,
   Code2,
-  Cpu,
   Search,
   CheckCircle2,
   ExternalLink,
@@ -26,7 +25,9 @@ import {
   Calendar,
   Lock,
   MessageCircle,
-  FileText
+  FileText,
+  HelpCircle,
+  Briefcase
 } from 'lucide-react';
 
 export const projectsData = {
@@ -40,7 +41,7 @@ export const projectsData = {
     techTags: ['React.js', 'Tailwind CSS', 'Vite', 'Cloudflare Pages', 'Bilingual UI'],
     link: 'https://srinivasatour.com/',
     image: '/srinivasa-tours.webp',
-    imageAlt: 'Srinivasa Tour Operators responsive travel website designed and developed by Rudrifix',
+    imageAlt: 'Srinivasa Tour Operators responsive travel booking website designed and developed by Rudrifix',
     headline: 'Modern Travel & Tour Booking Website Design & Development for Srinivasa Tour Operators',
     shortIntro: 'A high-converting, mobile-responsive travel portal crafted by Rudrifix for Srinivasa Tour Operators, empowering travelers to explore domestic and international tour packages, hotel bookings, flight tickets, and car rentals with seamless enquiry flows.',
     metric: '1000+ Happy Travelers',
@@ -136,13 +137,62 @@ export const projectsData = {
       'Created a distinctive digital brand presence that positions Srinivasa Tour Operators as a trusted regional travel leader.',
       '100% crawlable semantic HTML structure ready for local SEO indexing across major Tamil Nadu travel destinations.'
     ],
+
+    // Contextual Rudrifix Service Mappings (Internal Linking)
+    relatedServices: [
+      {
+        name: 'Custom Web Development',
+        path: '/web-development',
+        reason: 'Fast, responsive, and mobile-optimized frontend engineering tailored for modern tour booking portals.'
+      },
+      {
+        name: 'UI/UX Design Services',
+        path: '/ui-ux-design',
+        reason: 'Intuitive, conversion-driven visual architectures designed to inspire travel confidence and streamline bookings.'
+      },
+      {
+        name: 'Local SEO Services',
+        path: '/local-seo',
+        reason: 'Hyper-local search engine optimization securing top Google rankings for regional tourism queries.'
+      }
+    ],
+
+    // Project-Specific FAQs for Topical Authority & Rich Snippets
+    faqs: [
+      {
+        q: 'How did Rudrifix optimize the Srinivasa Tour Operators website for mobile travelers?',
+        a: 'We implemented a mobile-first architecture utilizing lightweight WebP destination imagery, touch-friendly navigation tabs, and one-tap WhatsApp and direct phone booking buttons that allow travelers to inquire in seconds.'
+      },
+      {
+        q: 'Does the website accommodate diverse travel services like flights, hotels, and cabs?',
+        a: 'Yes. The portal features an interactive categorized selector that lets visitors seamlessly switch between all-inclusive holiday packages, sanitized hotel stays, flight ticketing, and dedicated tourist vehicle rentals.'
+      },
+      {
+        q: 'How does bilingual Tamil and English content improve search visibility?',
+        a: 'By incorporating localized Tamil headlines alongside structured English meta tags and schemas, the website appeals directly to regional search queries while maintaining full search indexability on Google.'
+      }
+    ],
     
     seo: {
-      title: 'Srinivasa Tour Operators Website Design | Rudrifix Portfolio',
+      title: 'Tour Operator Website Design & Development | Srinivasa Tours',
       description: 'Explore the modern, responsive travel & tour booking website designed and developed by Rudrifix for Srinivasa Tour Operators with fast booking features.',
-      primaryKeyword: 'travel website design and development',
-      secondaryKeywords: ['tour operator website development', 'travel agency web design', 'custom travel booking website', 'Rudrifix travel portfolio'],
-      longTailKeywords: ['responsive tour operator website in Tamil Nadu', 'tour booking web design company', 'travel agency web development case study'],
+      primaryKeyword: 'tour operator website design and development',
+      secondaryKeywords: [
+        'travel website development company',
+        'tour booking portal web design',
+        'travel agency website design',
+        'holiday package booking website',
+        'bilingual travel web development',
+        'custom tour website India'
+      ],
+      longTailKeywords: [
+        'responsive tour operator website design in Tamil Nadu',
+        'travel agency web development case study',
+        'custom holiday package booking web design',
+        'tourist cab rental website design'
+      ],
+      searchIntent: 'Commercial & Transactional (Travel companies seeking custom web design to drive online package bookings)',
+      competition: 'Moderate-High. Prioritizes local travel trust and bilingual responsiveness over generic aggregator templates.',
       canonicalUrl: '/projects/srinivasa-tour'
     },
     relatedSlugs: ['kps-logistics', 'yes-wellness-studio', 'rastime']
@@ -158,7 +208,7 @@ export const projectsData = {
     techTags: ['React.js', 'Tailwind CSS', 'Vite', 'Cloudflare Pages', 'B2B Lead Gen'],
     link: 'https://kpsgroups.net/',
     image: '/kps-logistics.webp',
-    imageAlt: 'KPS & Co. Logistics corporate portal designed and developed by Rudrifix',
+    imageAlt: 'KPS and Co Logistics corporate portal designed and developed by Rudrifix',
     headline: 'Enterprise Logistics & Customs Brokerage Website Development for KPS & Co.',
     shortIntro: 'An authoritative, enterprise-grade digital portal engineered by Rudrifix for KPS & Co. Logistics, highlighting four decades of customs clearance excellence, ocean and air freight forwarding, multi-modal transport, and FTWZ warehousing.',
     metric: '40+ Yrs Experience',
@@ -252,13 +302,60 @@ export const projectsData = {
       'Achieved responsive usability across all enterprise screen resolutions with zero layout shifts.',
       'Enhanced organic brand credibility in regional customs clearance and freight forwarding sectors.'
     ],
+
+    relatedServices: [
+      {
+        name: 'Enterprise Web Development',
+        path: '/web-development',
+        reason: 'High-reliability corporate architecture tailored for industrial B2B and logistics enterprises.'
+      },
+      {
+        name: 'Custom SaaS & Portals',
+        path: '/custom-saas',
+        reason: 'Scalable cloud workflows and online quotation capture systems for complex supply chain operations.'
+      },
+      {
+        name: 'B2B Search Engine Optimization',
+        path: '/seo-services',
+        reason: 'Targeted B2B SEO capturing corporate import-export and customs clearance inquiries across Indian ports.'
+      }
+    ],
+
+    faqs: [
+      {
+        q: 'What specific B2B features were implemented for KPS & Co. Logistics?',
+        a: 'We developed an end-to-end service directory detailing air and ocean customs brokerage, electronic ICEGATE filing, FTWZ warehousing, a dedicated trade seminar announcement bar, and an online RFQ quotation funnel.'
+      },
+      {
+        q: 'How does the website establish institutional credibility for customs clearance?',
+        a: 'The portal features prominent operational metrics—including 40+ years in operation, 200,000+ annual entries, and 15+ strategic port locations—backed by licensed Customs House Agent (CHA) credentials.'
+      },
+      {
+        q: 'How does the quotation system benefit industrial importers and exporters?',
+        a: 'Corporate procurement managers can submit specific cargo types, port requirements, and clearance scopes from any desktop or mobile device, immediately routing qualified leads to KPS documentation specialists.'
+      }
+    ],
     
     seo: {
-      title: 'KPS Logistics Website Design & Development | Rudrifix',
+      title: 'Logistics Website Design & Development | KPS & Co. Case Study',
       description: 'Case study of the enterprise logistics, customs clearance, and freight forwarding website built by Rudrifix for KPS & Co. Logistics in Chennai.',
       primaryKeyword: 'logistics website design and development',
-      secondaryKeywords: ['customs broker website development', 'freight forwarding web design', 'B2B logistics portal development', 'Rudrifix logistics portfolio'],
-      longTailKeywords: ['customs clearance website design Chennai', 'enterprise logistics web development company', 'supply chain portal development case study'],
+      secondaryKeywords: [
+        'customs broker website development',
+        'freight forwarding web design',
+        'B2B logistics portal development',
+        'supply chain company website design',
+        'customs clearance web portal',
+        'cargo logistics website company'
+      ],
+      longTailKeywords: [
+        'customs clearance website design Chennai',
+        'enterprise logistics web development case study',
+        'B2B freight forwarding portal development company',
+        'import export customs brokerage website'
+      ],
+      searchIntent: 'Commercial & Informational (Logistics leaders seeking corporate web design to present complex supply chain capabilities)',
+      competition: 'Moderate. Differentiates via 40-year milestone verification and industrial multi-modal port architecture.',
       canonicalUrl: '/projects/kps-logistics'
     },
     relatedSlugs: ['veeraamtech', 'weldtech-solutions', 'srinivasa-tour']
@@ -274,7 +371,7 @@ export const projectsData = {
     techTags: ['React.js', 'Tailwind CSS', 'Vite', 'E-Commerce UX', 'Stripe/Payment Ready'],
     link: 'https://rastime.com/',
     image: '/rastime.webp',
-    imageAlt: 'RasTime luxury e-commerce website designed and developed by Rudrifix',
+    imageAlt: 'RasTime luxury watch ecommerce website designed and developed by Rudrifix',
     headline: 'High-End Luxury E-Commerce Website Development for RasTime Watches',
     shortIntro: 'An exquisite, high-performance e-commerce platform engineered by Rudrifix for RasTime, bringing luxury automatic timepieces, chronographs, and heirloom watches to horology collectors with seamless digital checkout.',
     metric: '4.9★ Brand Rating',
@@ -368,13 +465,60 @@ export const projectsData = {
       'Achieved 95+ Google Lighthouse performance scores across both mobile and desktop audits.',
       'Streamlined the checkout journey, providing collectors with a swift and secure purchasing experience.'
     ],
+
+    relatedServices: [
+      {
+        name: 'E-Commerce Solutions',
+        path: '/ecommerce-solutions',
+        reason: 'High-converting online store architectures with frictionless cart flows and secure checkout.'
+      },
+      {
+        name: 'Bespoke UI/UX Design',
+        path: '/ui-ux-design',
+        reason: 'Premium digital aesthetic tailored for luxury retail and lifestyle brands.'
+      },
+      {
+        name: 'Performance Analytics',
+        path: '/performance-analytics',
+        reason: 'Conversion rate optimization and user drop-off analysis to maximize e-commerce checkout velocity.'
+      }
+    ],
+
+    faqs: [
+      {
+        q: 'How did Rudrifix balance high-resolution luxury watch imagery with fast loading speeds?',
+        a: 'We engineered responsive WebP image pipelines, adaptive resolution loading, and layout containment so collectors can inspect dial textures with zero lag on mobile networks.'
+      },
+      {
+        q: 'What shopping features were built specifically for watch collectors?',
+        a: 'We built a faceted horological filter allowing users to sort by movement (Automatic vs. Quartz), water resistance, and case diameter, paired with an interactive slide-out cart.'
+      },
+      {
+        q: 'How does the store assure buyers about timepiece authenticity?',
+        a: 'Prominent trust badges, certified warranty documentation, movement provenance specifications, and verified customer review schemas were embedded into every product view.'
+      }
+    ],
     
     seo: {
-      title: 'RasTime Luxury Watches E-Commerce Website | Rudrifix',
+      title: 'Luxury E-Commerce Website Development | RasTime Case Study',
       description: 'Case study of the luxury watch e-commerce website designed and developed by Rudrifix for RasTime with high-converting shopping features.',
       primaryKeyword: 'luxury ecommerce website development',
-      secondaryKeywords: ['watch store website design', 'custom ecommerce web development', 'direct to consumer web design', 'Rudrifix ecommerce portfolio'],
-      longTailKeywords: ['luxury watch ecommerce website design case study', 'high end brand ecommerce web development company', 'custom React ecommerce website development'],
+      secondaryKeywords: [
+        'watch store website design',
+        'custom ecommerce web development',
+        'direct to consumer web design',
+        'luxury retail website development',
+        'fashion accessories ecommerce design',
+        'high-end brand web development'
+      ],
+      longTailKeywords: [
+        'luxury watch ecommerce website design case study',
+        'high end direct to consumer web design company',
+        'custom React ecommerce website development',
+        'premium horology online store design'
+      ],
+      searchIntent: 'Commercial & Transactional (Luxury D2C brands seeking bespoke, conversion-engineered e-commerce development)',
+      competition: 'High. Focuses on premium horological aesthetics and high-ticket customer conversion mechanics.',
       canonicalUrl: '/projects/rastime'
     },
     relatedSlugs: ['srinivasa-tour', 'yes-wellness-studio', 'veeraamtech']
@@ -390,7 +534,7 @@ export const projectsData = {
     techTags: ['React.js', 'Tailwind CSS', 'Vite', 'B2B Catalog', 'Cloudflare'],
     link: 'https://veeraamtech.in/',
     image: '/veeraamtech.webp',
-    imageAlt: 'Veeraam Tech LED display manufacturer portal designed and developed by Rudrifix',
+    imageAlt: 'Veeraam Tech LED video wall manufacturer website designed and developed by Rudrifix',
     headline: 'B2B Industrial LED Video Wall Manufacturer Website Development for Veeraam Tech',
     shortIntro: 'A high-impact corporate website engineered by Rudrifix for VEERAAM TECH, India’s trusted manufacturer of active LED video walls, digital display kiosks, and command control room display systems.',
     metric: '500+ Installations',
@@ -484,13 +628,60 @@ export const projectsData = {
       'Provided field engineers and corporate clients with instant access to technical display parameters on mobile.',
       'Achieved robust organic visibility for commercial video wall search terms across major Indian cities.'
     ],
+
+    relatedServices: [
+      {
+        name: 'B2B Web Development',
+        path: '/web-development',
+        reason: 'Engineered for manufacturers requiring technical specification tables and structured procurement flows.'
+      },
+      {
+        name: 'B2B Lead Generation',
+        path: '/lead-gen',
+        reason: 'Targeted lead funnels connecting hardware manufacturers directly with enterprise procurement heads.'
+      },
+      {
+        name: 'Corporate Branding',
+        path: '/branding',
+        reason: 'Industrial visual identities that communicate engineering precision and national scale.'
+      }
+    ],
+
+    faqs: [
+      {
+        q: 'How are technical display parameters organized for corporate buyers?',
+        a: 'We built a comparative pixel pitch matrix (from fine P1.2 indoor command walls to P10 outdoor billboards) detailing luminance, viewing distance, and refresh rates in clean tables.'
+      },
+      {
+        q: 'How does the website capture and route commercial RFQs?',
+        a: 'The RFQ funnel allows corporate procurement teams to input display dimensions, installation indoor/outdoor environment, and project timelines, routing leads directly to sales engineers.'
+      },
+      {
+        q: 'Can corporate architects and contractors download technical spec sheets directly?',
+        a: 'Yes. Product specification sheets, CAD mounting drawings, and power consumption specs are directly downloadable from each product page.'
+      }
+    ],
     
     seo: {
-      title: 'Veeraam Tech LED Video Wall Website Design | Rudrifix',
+      title: 'B2B Manufacturer Website Development | Veeraam Tech Case Study',
       description: 'B2B hardware website design and development case study for Veeraam Tech LED display manufacturer, built by Rudrifix with interactive specs.',
       primaryKeyword: 'B2B manufacturer website development',
-      secondaryKeywords: ['LED video wall website design', 'hardware company web development', 'industrial corporate website development', 'Rudrifix B2B portfolio'],
-      longTailKeywords: ['LED display manufacturer website design case study', 'industrial B2B web design company Tamil Nadu', 'technical product catalog web development'],
+      secondaryKeywords: [
+        'LED video wall website design',
+        'hardware company web development',
+        'industrial corporate website design',
+        'B2B product catalog web development',
+        'commercial display manufacturer website',
+        'electronics manufacturer web design'
+      ],
+      longTailKeywords: [
+        'LED display manufacturer website design case study',
+        'industrial B2B web design company in India',
+        'technical product catalog web development for manufacturers',
+        'commercial video wall RFQ website'
+      ],
+      searchIntent: 'Commercial (Hardware manufacturers seeking specialized B2B web design to showcase technical specs and capture RFQs)',
+      competition: 'Moderate. Wins on deep technical specification clarity and high-resolution commercial installation proof.',
       canonicalUrl: '/projects/veeraamtech'
     },
     relatedSlugs: ['weldtech-solutions', 'kps-logistics', 'zyninfo']
@@ -506,7 +697,7 @@ export const projectsData = {
     techTags: ['React.js', 'Tailwind CSS', 'Vite', 'Video Portfolio', 'Creative UI'],
     link: 'https://www.doododesigns.com/',
     image: '/doodo.webp',
-    imageAlt: 'Doodo Designs creative video production website designed and developed by Rudrifix',
+    imageAlt: 'Doodo Designs video production and creative studio website developed by Rudrifix',
     headline: 'Creative Video Production & Content Studio Website Development for Doodo Designs',
     shortIntro: 'An electrifying, visual-first portfolio website crafted by Rudrifix for Doodo Designs, showcasing commercial video editing, brand storytelling reels, motion graphics, and social content production.',
     metric: '200+ Videos Done',
@@ -600,13 +791,60 @@ export const projectsData = {
       'Delivered seamless video playback across mobile devices with zero performance bottlenecks.',
       'Ranked organically for regional video production and creative agency search terms.'
     ],
+
+    relatedServices: [
+      {
+        name: 'Creative Design Services',
+        path: '/creative-design',
+        reason: 'Visual identity and graphic storytelling designed to make emerging creative studios unforgettable.'
+      },
+      {
+        name: 'Video Editing & Motion Graphics',
+        path: '/video-editing',
+        reason: 'Comprehensive post-production workflows that scale engagement on social and commercial channels.'
+      },
+      {
+        name: 'Modern UI/UX Design',
+        path: '/ui-ux-design',
+        reason: 'Dynamic dark-mode and creative visual architectures crafted for modern digital media brands.'
+      }
+    ],
+
+    faqs: [
+      {
+        q: 'How did Rudrifix achieve smooth video playback without slowing down page loading?',
+        a: 'We implemented lazy-loaded custom video thumbnail posters that load video player iframes only upon user interaction, keeping initial bundle size under 150KB.'
+      },
+      {
+        q: 'Does the portfolio support both vertical social reels and landscape commercials?',
+        a: 'Yes. The responsive showcase features an adaptive CSS grid that flawlessly displays 9:16 vertical reels and 16:9 cinematic widescreen commercial projects side-by-side.'
+      },
+      {
+        q: 'How does the creative consultation form filter inbound inquiries?',
+        a: 'The form captures projected video length, content frequency (one-off vs. monthly retainer), and reference links so the Doodo team can review briefs instantly.'
+      }
+    ],
     
     seo: {
-      title: 'Doodo Designs Video Production Website | Rudrifix Portfolio',
+      title: 'Creative Agency Website Development | Doodo Designs Case Study',
       description: 'Creative studio and video production portfolio website designed and developed by Rudrifix for Doodo Designs with smooth video showcase features.',
       primaryKeyword: 'creative agency website development',
-      secondaryKeywords: ['video production website design', 'portfolio website development', 'media studio web design', 'Rudrifix creative portfolio'],
-      longTailKeywords: ['video editing studio portfolio website development', 'creative agency web design case study', 'modern video production website design'],
+      secondaryKeywords: [
+        'video production website design',
+        'portfolio website development',
+        'media studio web design',
+        'video editing company website',
+        'creative studio web development',
+        'motion graphics portfolio design'
+      ],
+      longTailKeywords: [
+        'video editing studio portfolio website development',
+        'creative agency web design case study',
+        'modern video production portfolio website design',
+        'media production company website development'
+      ],
+      searchIntent: 'Commercial (Creative agencies and video studios seeking high-impact, visual-first portfolio web development)',
+      competition: 'Moderate-High. Standout dark violet aesthetic and fast mobile video streaming provide a distinct edge.',
       canonicalUrl: '/projects/doodo-designs'
     },
     relatedSlugs: ['zyninfo', 'rastime', 'yes-wellness-studio']
@@ -622,7 +860,7 @@ export const projectsData = {
     techTags: ['React.js', 'Tailwind CSS', 'Vite', 'SaaS Architecture', 'Cloudflare Pages'],
     link: 'https://zyninfo-website.pages.dev/',
     image: '/zyninfo.webp',
-    imageAlt: 'Zyninfo digital innovation and software engineering portal developed by Rudrifix',
+    imageAlt: 'Zyninfo digital innovation and software consulting website developed by Rudrifix',
     headline: 'Modern IT Consulting & Software Engineering Portal Development for ZYNINFO',
     shortIntro: 'An avant-garde corporate tech presence engineered by Rudrifix for ZYNINFO, showcasing enterprise software development, mobile app engineering, cloud computing, and AI-powered business growth solutions.',
     metric: '2.8× Faster Growth',
@@ -673,7 +911,7 @@ export const projectsData = {
       {
         title: 'Full-Funnel Tech Capability Matrix',
         description: 'Comprehensive breakdowns of Custom Web Apps, Mobile Engineering, Cloud Infrastructure, and AI-Driven Automation.',
-        icon: Cpu
+        icon: Code2
       },
       {
         title: 'Modern Cyber Dark UI',
@@ -683,7 +921,7 @@ export const projectsData = {
       {
         title: 'Technology Stack Showcase',
         description: 'Structured display of enterprise stacks including React, Node.js, Python, AWS, Docker, and Cloudflare.',
-        icon: Code2
+        icon: Layers
       },
       {
         title: 'Velocity & Growth Metrics',
@@ -716,13 +954,60 @@ export const projectsData = {
       'Achieved a perfect 100/100 Google Lighthouse score in Best Practices and SEO.',
       'Delivered an ultra-responsive experience that renders flawlessly across smartphones, laptops, and 4K displays.'
     ],
+
+    relatedServices: [
+      {
+        name: 'Custom SaaS Architecture',
+        path: '/custom-saas',
+        reason: 'Multi-tenant cloud architectures engineered for high-availability enterprise scale.'
+      },
+      {
+        name: 'Full-Stack Web Development',
+        path: '/web-development',
+        reason: 'Modern single-page applications and headless systems engineered in React and Node.js.'
+      },
+      {
+        name: 'Mobile App Engineering',
+        path: '/app-development',
+        reason: 'Cross-platform mobile applications delivering native performance on iOS and Android.'
+      }
+    ],
+
+    faqs: [
+      {
+        q: 'What makes the ZYNINFO dark cyber aesthetic effective for enterprise buyers?',
+        a: 'The deep slate canvas accented with luminous cyan conveys technical rigor and precision, immediately distinguishing ZYNINFO from generic corporate agencies.'
+      },
+      {
+        q: 'How does the website showcase complex full-stack and cloud competencies?',
+        a: 'We structured service offerings into clean modular cards detailing specific architectural outcomes across Web Apps, Mobile Engineering, Cloud Infrastructure, and AI.'
+      },
+      {
+        q: 'How does the portal achieve sub-400ms global load speeds?',
+        a: 'By leveraging Cloudflare Pages edge delivery, aggressive CSS tree-shaking, and asynchronous module bundling, pages load nearly instantly across international regions.'
+      }
+    ],
     
     seo: {
-      title: 'Zyninfo Tech & SaaS Website Design | Rudrifix Portfolio',
+      title: 'IT Company Website Development | ZYNINFO Case Study',
       description: 'Enterprise IT consulting and SaaS software engineering website designed and developed by Rudrifix for Zyninfo with modern dark cyber styling.',
       primaryKeyword: 'IT company website development',
-      secondaryKeywords: ['SaaS website design', 'software engineering company web development', 'tech consulting website design', 'Rudrifix tech portfolio'],
-      longTailKeywords: ['enterprise IT consulting website design case study', 'custom software development company web design', 'modern dark mode tech website development'],
+      secondaryKeywords: [
+        'SaaS website design',
+        'software engineering company web development',
+        'tech consulting website design',
+        'cloud consulting web development',
+        'enterprise IT website design',
+        'custom software company web design'
+      ],
+      longTailKeywords: [
+        'enterprise IT consulting website design case study',
+        'custom software development company web design',
+        'modern dark mode tech website development',
+        'B2B technology services website development'
+      ],
+      searchIntent: 'Commercial (Tech executives and startups seeking top-tier software engineering portal development)',
+      competition: 'High. Competes via distinct dark cyber branding and lightning-fast edge performance.',
       canonicalUrl: '/projects/zyninfo'
     },
     relatedSlugs: ['veeraamtech', 'rspl-internet', 'doodo-designs']
@@ -738,7 +1023,7 @@ export const projectsData = {
     techTags: ['React.js', 'Tailwind CSS', 'Vite', 'Healthcare UX', 'Cloudflare Pages'],
     link: 'https://aanandha-clinic.pages.dev/',
     image: '/aaanandhaclinic.webp',
-    imageAlt: 'Aanandha Fertility Hospital healthcare website developed by Rudrifix',
+    imageAlt: 'Aanandha Fertility Hospital and IVF Center website developed by Rudrifix',
     headline: 'Compassionate Fertility & IVF Hospital Website Development for Aanandha Fertility',
     shortIntro: 'An empathetic, patient-centered healthcare website engineered by Rudrifix for Aanandha Fertility Hospital & IVF Center in Salem, showcasing advanced reproductive medicine, specialist credentials, and confidential online consultation booking.',
     metric: '95% Success Rate',
@@ -832,13 +1117,60 @@ export const projectsData = {
       'Achieved full mobile responsiveness with fast load speeds across mobile devices.',
       'Established strong local search authority for fertility and IVF hospital terms across Salem and Western Tamil Nadu.'
     ],
+
+    relatedServices: [
+      {
+        name: 'Healthcare Web Development',
+        path: '/web-development',
+        reason: 'Secure, WCAG-accessible web architectures built for medical practices and specialty hospitals.'
+      },
+      {
+        name: 'Local SEO for Clinics',
+        path: '/local-seo',
+        reason: 'Dominating local Google 3-Pack and map rankings for regional medical and hospital queries.'
+      },
+      {
+        name: 'Medical Search Engine Optimization',
+        path: '/seo-services',
+        reason: 'Specialty medical SEO driving high-intent patient inquiries across reproductive health categories.'
+      }
+    ],
+
+    faqs: [
+      {
+        q: 'How does the website safeguard patient privacy during consultation booking?',
+        a: 'The consultation form utilizes encrypted HTTPS transmission, minimal necessary intake fields, and discreet confirmation workflows that ensure complete patient discretion.'
+      },
+      {
+        q: 'How are clinical fertility procedures explained for non-medical visitors?',
+        a: 'We developed simple, compassionate step-by-step guides for treatments like IVF, IUI, and ICSI, breaking down testing phases, timelines, and laboratory milestones in accessible terms.'
+      },
+      {
+        q: 'Is the healthcare portal accessible for patients with varying smartphone capabilities?',
+        a: 'Yes. The portal adheres to WCAG accessibility guidelines with large tap targets, high contrast ratios, and instantaneous load times even on modest 4G connections.'
+      }
+    ],
     
     seo: {
-      title: 'Aanandha Fertility Hospital Website Design | Rudrifix',
+      title: 'Hospital Website Design & Development | Aanandha Fertility',
       description: 'Healthcare website design and development case study for Aanandha Fertility Hospital & IVF Center in Salem, crafted by Rudrifix with patient booking.',
       primaryKeyword: 'hospital website design and development',
-      secondaryKeywords: ['healthcare website development', 'clinic web design company', 'fertility clinic website development', 'Rudrifix healthcare portfolio'],
-      longTailKeywords: ['IVF hospital website design case study', 'healthcare web development company Tamil Nadu', 'doctor appointment booking website development'],
+      secondaryKeywords: [
+        'healthcare website development',
+        'clinic web design company',
+        'fertility clinic website development',
+        'medical center web development',
+        'doctor appointment booking web design',
+        'healthcare portal design'
+      ],
+      longTailKeywords: [
+        'IVF hospital website design case study',
+        'healthcare web development company Tamil Nadu',
+        'doctor appointment booking website development',
+        'fertility hospital patient portal web design'
+      ],
+      searchIntent: 'Commercial & Informational (Healthcare organizations seeking compassionate, trust-building hospital web design)',
+      competition: 'Moderate. Wins through empathy, accessible medical guides, and local Western Tamil Nadu authority.',
       canonicalUrl: '/projects/aanandha-fertility'
     },
     relatedSlugs: ['sairam-dental', 'tooth-and-smile', 'arun-ortho']
@@ -948,13 +1280,60 @@ export const projectsData = {
       'Delivered a 100% responsive user experience that loads in under 1 second on mobile devices.',
       'Secured leading local search engine rankings for primary neighborhood dental queries.'
     ],
+
+    relatedServices: [
+      {
+        name: 'Clinic Web Development',
+        path: '/web-development',
+        reason: 'Patient-centric frontend engineering designed to reduce booking friction and streamline appointment management.'
+      },
+      {
+        name: 'Local SEO for Dentists',
+        path: '/local-seo',
+        reason: 'Dominating neighborhood Google Maps and local 3-pack search results for cosmetic and emergency dental terms.'
+      },
+      {
+        name: 'Healthcare Clinic Branding',
+        path: '/branding',
+        reason: 'Spotless, welcoming medical identity design that eliminates patient anxiety and builds family trust.'
+      }
+    ],
+
+    faqs: [
+      {
+        q: 'How does the website help reduce patient anxiety about dental procedures?',
+        a: 'By using approachable, cheerful photography, calm sky-blue aesthetics, and transparent step-by-step care guides that emphasize modern painless dentistry techniques.'
+      },
+      {
+        q: 'Can patients book dental appointments directly on mobile devices?',
+        a: 'Yes. The booking modal allows smartphone visitors to select their dental concern, preferred time slot, and submit contact details in under 30 seconds.'
+      },
+      {
+        q: 'What local SEO elements were implemented for Sairam Dental Care?',
+        a: 'We embedded structured Dentist schema markup, local clinic operating hours, geo-coordinates, and target keywords for dental implants, root canal, and cosmetic smile makeovers.'
+      }
+    ],
     
     seo: {
-      title: 'Sairam Dental Care Website Design & Development | Rudrifix',
+      title: 'Dental Clinic Website Design & Development | Sairam Dental',
       description: 'Case study of the modern dental clinic and smile studio website developed by Rudrifix for Sairam Dental Care with appointment booking.',
       primaryKeyword: 'dental clinic website design',
-      secondaryKeywords: ['dentist website development', 'healthcare web design company', 'medical clinic website development', 'Rudrifix dental portfolio'],
-      longTailKeywords: ['dental clinic website design case study', 'dentist appointment booking web development', 'modern dental clinic web design company'],
+      secondaryKeywords: [
+        'dentist website development',
+        'healthcare web design company',
+        'dental clinic appointment booking website',
+        'cosmetic dentistry web development',
+        'dental practice website design',
+        'smile studio web development'
+      ],
+      longTailKeywords: [
+        'dental clinic website design case study',
+        'dentist appointment booking web development',
+        'modern dental clinic web design company',
+        'local dental clinic website design in Tamil Nadu'
+      ],
+      searchIntent: 'Commercial & Local (Dentists seeking patient-converting web design and top neighborhood Google rankings)',
+      competition: 'Moderate-High. Standout spotless aesthetics and streamlined mobile booking provide competitive separation.',
       canonicalUrl: '/projects/sairam-dental'
     },
     relatedSlugs: ['tooth-and-smile', 'aanandha-fertility', 'arun-ortho']
@@ -970,7 +1349,7 @@ export const projectsData = {
     techTags: ['React.js', 'Tailwind CSS', 'Vite', 'Salon & Spa UX', 'Cloudflare Pages'],
     link: 'https://yesstudio-site.pages.dev/',
     image: '/yes.webp',
-    imageAlt: 'YES Wellness Studio luxury family salon website designed by Rudrifix',
+    imageAlt: 'YES Wellness Studio luxury family salon website designed and developed by Rudrifix',
     headline: 'Luxury Family Salon & Wellness Studio Website Development for YES Studio',
     shortIntro: 'An upscale, lifestyle-oriented website crafted by Rudrifix for YES Wellness Studio in Ambattur, Chennai, presenting premium hair artistry, bridal makeovers, therapeutic spa treatments, and seamless digital booking.',
     metric: '4.9★ Google Rating',
@@ -1064,13 +1443,60 @@ export const projectsData = {
       'Achieved a flawless mobile user experience with sub-second page loads across all mobile devices.',
       'Established strong local search dominance for luxury family salon searches in Ambattur, Chennai.'
     ],
+
+    relatedServices: [
+      {
+        name: 'Lifestyle Web Development',
+        path: '/web-development',
+        reason: 'Aesthetic, mobile-first websites designed for modern lifestyle and personal care brands.'
+      },
+      {
+        name: 'Local SEO for Salons',
+        path: '/local-seo',
+        reason: 'Targeting neighborhood beauty and bridal searches across Ambattur and Western Chennai.'
+      },
+      {
+        name: 'Brand Identity & Visual Design',
+        path: '/branding',
+        reason: 'Bespoke typography, color palettes, and digital styling communicating indulgent hospitality.'
+      }
+    ],
+
+    faqs: [
+      {
+        q: 'How does the website capture impulse appointment bookings?',
+        a: 'We built a sticky WhatsApp booking trigger that opens a pre-populated chat specifying the desired salon service and appointment time with a single tap.'
+      },
+      {
+        q: 'How is the bridal portfolio organized for brides-to-be?',
+        a: 'The bridal makeover section features high-resolution transformation galleries categorizing Muhurtham bridal makeup, reception styling, and bridal party packages.'
+      },
+      {
+        q: 'How does the mobile design cater to on-the-go beauty shoppers?',
+        a: 'The interface features thumb-friendly bottom controls, instant service pricing overviews, and one-touch telephone calling that works smoothly on any smartphone.'
+      }
+    ],
     
     seo: {
-      title: 'YES Wellness Studio Luxury Salon Website | Rudrifix',
+      title: 'Salon Website Design & Development | YES Wellness Studio',
       description: 'Luxury family salon and bridal studio website design and development case study for YES Wellness Studio in Chennai, built by Rudrifix.',
       primaryKeyword: 'salon website design and development',
-      secondaryKeywords: ['beauty salon web design', 'spa website development', 'lifestyle website development company', 'Rudrifix salon portfolio'],
-      longTailKeywords: ['luxury family salon website design Chennai', 'bridal salon appointment booking web development', 'beauty wellness salon web design case study'],
+      secondaryKeywords: [
+        'beauty salon web design',
+        'spa website development',
+        'lifestyle website development company',
+        'bridal studio website design',
+        'luxury family salon web development',
+        'beauty parlor website development'
+      ],
+      longTailKeywords: [
+        'luxury family salon website design Chennai',
+        'bridal salon appointment booking web development',
+        'beauty wellness salon web design case study',
+        'lifestyle salon mobile booking website'
+      ],
+      searchIntent: 'Commercial & Local (Salon and wellness owners seeking luxury web design and direct appointment booking integrations)',
+      competition: 'Moderate. Differentiates via high-end warm champagne styling and instant WhatsApp conversion mechanics.',
       canonicalUrl: '/projects/yes-wellness-studio'
     },
     relatedSlugs: ['doodo-designs', 'rastime', 'srinivasa-tour']
@@ -1086,7 +1512,7 @@ export const projectsData = {
     techTags: ['React.js', 'Tailwind CSS', 'Vite', 'Local SEO', 'Custom Web Architecture'],
     link: 'https://www.toothandsmile.in',
     image: '/website-project.png',
-    imageAlt: 'Tooth and Smile Dental Clinic website designed and developed by Rudrifix',
+    imageAlt: 'Tooth and Smile Dental Clinic patient appointment booking website developed by Rudrifix',
     headline: 'Patient-Focused Dental Clinic Website & Local SEO Optimization for Tooth & Smile',
     shortIntro: 'A high-converting, accessible dental healthcare website developed by Rudrifix for Tooth & Smile Dental Clinic, featuring seamless online appointment booking, clear service overviews, and local SEO dominance.',
     metric: '3× More Bookings',
@@ -1180,13 +1606,60 @@ export const projectsData = {
       'Substantially reduced bounce rates by providing instant telephone calling and WhatsApp assistance.',
       'Delivered a 100% responsive user experience that loads in under 1 second on mobile devices.'
     ],
+
+    relatedServices: [
+      {
+        name: 'Dental Practice Web Development',
+        path: '/web-development',
+        reason: 'Fast, accessible, and high-converting healthcare web applications.'
+      },
+      {
+        name: 'Local SEO Strategy',
+        path: '/local-seo',
+        reason: 'Dominating local Google Maps pack rankings and local search queries for neighborhood clinics.'
+      },
+      {
+        name: 'Healthcare Search Optimization',
+        path: '/seo-services',
+        reason: 'High-intent search engine optimization capturing patients actively searching for dental treatments.'
+      }
+    ],
+
+    faqs: [
+      {
+        q: 'How did the website contribute to tripling monthly online bookings?',
+        a: 'By placing quick-booking buttons, clear doctor credentials, and transparent treatment explanations prominently on mobile screens, patient friction was virtually eliminated.'
+      },
+      {
+        q: 'What structured data schemas were implemented for Google Search?',
+        a: 'We implemented comprehensive Dentist, MedicalBusiness, and LocalBusiness JSON-LD structured data, helping Google display clinic ratings, address, and service categories directly in search results.'
+      },
+      {
+        q: 'How does the emergency call trigger assist patients in severe dental pain?',
+        a: 'A prominent, sticky emergency call button gives patients suffering from acute toothaches instant one-tap telephone access to the clinic reception without navigating multiple menus.'
+      }
+    ],
     
     seo: {
-      title: 'Tooth & Smile Dental Clinic Website Design | Rudrifix',
+      title: 'Dentist Website Design & Development | Tooth & Smile Case Study',
       description: 'Discover how Rudrifix built a high-converting dental clinic website and local SEO system for Tooth & Smile Dental Clinic, tripling bookings.',
       primaryKeyword: 'dentist website design and development',
-      secondaryKeywords: ['dental clinic SEO web development', 'local healthcare website design', 'dental practice website company', 'Rudrifix dental portfolio'],
-      longTailKeywords: ['dental clinic appointment booking website design', 'local SEO dental clinic web development case study', 'responsive dentist website design company'],
+      secondaryKeywords: [
+        'dental clinic SEO web development',
+        'local healthcare website design',
+        'dental practice website company',
+        'family dentistry website development',
+        'online dental booking web design',
+        'dental clinic website agency'
+      ],
+      longTailKeywords: [
+        'dental clinic appointment booking website design',
+        'local SEO dental clinic web development case study',
+        'responsive dentist website design company',
+        'patient focused dental practice web design'
+      ],
+      searchIntent: 'Commercial & Local (Dental clinics seeking patient-focused web design to increase online appointments and local rankings)',
+      competition: 'High. Outperforms competitors via sub-second mobile loading, clean schema markup, and high-conversion appointment triggers.',
       canonicalUrl: '/projects/tooth-and-smile'
     },
     relatedSlugs: ['sairam-dental', 'aanandha-fertility', 'arun-ortho']
@@ -1202,7 +1675,7 @@ export const projectsData = {
     techTags: ['React.js', 'Tailwind CSS', 'Vite', 'ISP Portal', 'Cloudflare Pages'],
     link: 'https://rathnaaspectra.com/',
     image: '/RSPL-website.png',
-    imageAlt: 'RSPL Internet Services broadband portal designed and developed by Rudrifix',
+    imageAlt: 'RSPL Internet Services high speed fiber broadband website developed by Rudrifix',
     headline: 'High-Performance Broadband & ISP Digital Portal Development for RSPL',
     shortIntro: 'A high-performance digital portal engineered by Rudrifix for RSPL (Rathnaa Spectra), designed for rapid fiber broadband plan browsing, coverage verification, and frictionless customer onboarding.',
     metric: '2× Faster Onboarding',
@@ -1296,13 +1769,60 @@ export const projectsData = {
       'Reduced sales team inquiry qualification time by pre-filtering subscriber location and bandwidth needs.',
       'Enhanced regional search visibility for fiber broadband and high-speed internet queries.'
     ],
+
+    relatedServices: [
+      {
+        name: 'Telecom Portal Development',
+        path: '/web-development',
+        reason: 'High-speed broadband portals engineered for interactive plan discovery and customer self-service.'
+      },
+      {
+        name: 'Custom SaaS & CRM Solutions',
+        path: '/custom-saas-crm',
+        reason: 'Subscriber onboarding systems, automated lead routing, and customer relationship management.'
+      },
+      {
+        name: 'Lead Generation Campaigns',
+        path: '/lead-gen',
+        reason: 'Performance-driven acquisition campaigns capturing residential and corporate broadband subscribers.'
+      }
+    ],
+
+    faqs: [
+      {
+        q: 'How does the plan comparison matrix simplify subscriber choices?',
+        a: 'Plans are categorized into Home Streaming, High-Speed Gaming, and Corporate Leased Lines, with Mbps speeds, OTT inclusions, and transparent pricing displayed in digestible cards.'
+      },
+      {
+        q: 'How did the new digital onboarding form accelerate customer acquisition?',
+        a: 'The form captures the subscriber’s exact location, desired speed, and contact information, instantly validating network feasibility and doubling onboarding speed.'
+      },
+      {
+        q: 'Can existing RSPL subscribers access support and bill payment through the portal?',
+        a: 'Yes. Dedicated quick-access support gateways direct existing subscribers to bill payment portals, speed tests, and customer care lines with one click.'
+      }
+    ],
     
     seo: {
-      title: 'RSPL Internet Services Broadband Website Design | Rudrifix',
+      title: 'ISP Website Design & Development | RSPL Broadband Case Study',
       description: 'High-speed fiber broadband and ISP digital portal website design and development case study for RSPL, built by Rudrifix for rapid onboarding.',
       primaryKeyword: 'ISP website design and development',
-      secondaryKeywords: ['broadband website development', 'telecom company web design', 'internet provider website development', 'Rudrifix telecom portfolio'],
-      longTailKeywords: ['fiber broadband internet website design case study', 'ISP customer onboarding web development company', 'modern broadband plan showcase website'],
+      secondaryKeywords: [
+        'broadband website development',
+        'telecom company web design',
+        'internet provider website development',
+        'fiber broadband portal development',
+        'telecom portal design',
+        'ISP plan showcase website'
+      ],
+      longTailKeywords: [
+        'fiber broadband internet website design case study',
+        'ISP customer onboarding web development company',
+        'modern broadband plan showcase website',
+        'telecom ISP website design company'
+      ],
+      searchIntent: 'Commercial (Internet service providers seeking high-converting broadband showcase portals and rapid subscriber onboarding flows)',
+      competition: 'Moderate. Wins through transparent plan comparison design and automated site-survey lead capture.',
       canonicalUrl: '/projects/rspl-internet'
     },
     relatedSlugs: ['zyninfo', 'veeraamtech', 'weldtech-solutions']
@@ -1318,7 +1838,7 @@ export const projectsData = {
     techTags: ['React.js', 'Tailwind CSS', 'Vite', 'Orthopaedic UX', 'Cloudflare Pages'],
     link: 'https://arun-ortho-main.pages.dev/',
     image: '/ortho-clinic-website.png',
-    imageAlt: 'Arun Ortho Clinic orthopaedic website designed and developed by Rudrifix',
+    imageAlt: 'Arun Ortho Clinic orthopedic surgeon and joint replacement website developed by Rudrifix',
     headline: 'Specialized Orthopaedic & Joint Replacement Clinic Website Development for Arun Ortho',
     shortIntro: 'A patient-friendly, trust-building healthcare website developed by Rudrifix for Arun Ortho Clinic, emphasizing advanced joint replacement, sports injury management, fracture care, and instant consultation scheduling.',
     metric: '40% More Enquiries',
@@ -1412,13 +1932,60 @@ export const projectsData = {
       'Achieved exceptional mobile usability scores with zero layout shifting or slow-loading bottlenecks.',
       'Ranked prominently on Google Search for specialized orthopaedic and joint replacement clinic keywords.'
     ],
+
+    relatedServices: [
+      {
+        name: 'Medical Clinic Web Development',
+        path: '/web-development',
+        reason: 'Accessible, senior-friendly healthcare portals engineered with patient-first appointment scheduling.'
+      },
+      {
+        name: 'Local SEO for Doctors',
+        path: '/local-seo',
+        reason: 'Targeted local map rankings and neighborhood visibility for specialized surgical practices.'
+      },
+      {
+        name: 'Patient Educational Content Strategy',
+        path: '/content-marketing',
+        reason: 'Informational condition guides that build patient confidence and establish clinical authority.'
+      }
+    ],
+
+    faqs: [
+      {
+        q: 'What accessibility considerations were implemented for elderly orthopaedic patients?',
+        a: 'The website utilizes large, high-contrast typography, generous touch button targets, and intuitive single-page navigation designed specifically for seniors and mobility-impaired users.'
+      },
+      {
+        q: 'How does the conditions guide help patients understand treatment options?',
+        a: 'The guide explains common joint and bone conditions—such as knee arthritis and sports ligament tears—in plain language, detailing both conservative therapies and surgical alternatives.'
+      },
+      {
+        q: 'How does the portal handle acute fracture and trauma emergencies?',
+        a: 'A dedicated, prominent red emergency contact trigger allows patients or family members to call the clinic’s acute trauma desk immediately with a single tap.'
+      }
+    ],
     
     seo: {
-      title: 'Arun Ortho Clinic Website Design & Development | Rudrifix',
+      title: 'Orthopaedic Clinic Website Design | Arun Ortho Case Study',
       description: 'Orthopaedic clinic website design and development case study for Arun Ortho Clinic, developed by Rudrifix with accessible patient appointment booking.',
       primaryKeyword: 'orthopaedic clinic website design',
-      secondaryKeywords: ['doctor website development', 'clinic web design company', 'orthopedic surgeon website development', 'Rudrifix healthcare portfolio'],
-      longTailKeywords: ['orthopaedic clinic appointment booking website design', 'joint replacement clinic web development case study', 'accessible healthcare website design company'],
+      secondaryKeywords: [
+        'doctor website development',
+        'clinic web design company',
+        'orthopedic surgeon website development',
+        'joint replacement clinic web design',
+        'sports injury clinic website',
+        'medical specialist web design'
+      ],
+      longTailKeywords: [
+        'orthopaedic clinic appointment booking website design',
+        'joint replacement clinic web development case study',
+        'accessible healthcare website design company',
+        'orthopaedic doctor website development in Tamil Nadu'
+      ],
+      searchIntent: 'Commercial & Informational (Specialist medical practices seeking accessible, high-trust healthcare web development)',
+      competition: 'Moderate. Differentiates via senior accessibility standards, detailed condition guides, and immediate trauma call triggers.',
       canonicalUrl: '/projects/arun-ortho'
     },
     relatedSlugs: ['aanandha-fertility', 'sairam-dental', 'tooth-and-smile']
@@ -1434,7 +2001,7 @@ export const projectsData = {
     techTags: ['React.js', 'Tailwind CSS', 'Vite', 'B2B Catalog', 'Cloudflare Pages'],
     link: 'https://www.weldtechsolution.com/',
     image: '/weldtech-website.png',
-    imageAlt: 'Weldtech Solutions industrial welding website developed by Rudrifix',
+    imageAlt: 'Weldtech Solutions industrial welding equipment website designed and developed by Rudrifix',
     headline: 'Corporate B2B Industrial Welding & Engineering Portal Development for Weldtech',
     shortIntro: 'An industrial-strength corporate website engineered by Rudrifix for Weldtech Solutions, showcasing automated welding systems, specialized welding consumables, and engineering fabrication solutions to drive domestic and international B2B leads.',
     metric: 'Global Reach',
@@ -1528,13 +2095,60 @@ export const projectsData = {
       'Streamlined sales cycles by giving procurement engineers direct access to technical machinery parameters.',
       'Established high search engine rankings for industrial welding automation and equipment keywords.'
     ],
+
+    relatedServices: [
+      {
+        name: 'Industrial Web Development',
+        path: '/web-development',
+        reason: 'Heavy engineering web architectures with structured machinery catalogs and technical data downloads.'
+      },
+      {
+        name: 'B2B Lead Generation',
+        path: '/lead-gen',
+        reason: 'Targeted industrial acquisition funnels capturing plant managers and procurement officers.'
+      },
+      {
+        name: 'Industrial Brand Strategy',
+        path: '/branding',
+        reason: 'Robust manufacturing visual identities communicating metallurgical power and international export scale.'
+      }
+    ],
+
+    faqs: [
+      {
+        q: 'How does the B2B RFQ system capture precise equipment parameters?',
+        a: 'The quotation request system allows factory procurement managers to select specific machine series, required duty cycles, input voltages, and shipping destinations with ease.'
+      },
+      {
+        q: 'Can procurement engineers download machine specifications and CAD drawings?',
+        a: 'Yes. Technical specification PDFs, duty cycle charts, and mechanical dimension drawings are directly downloadable from each product catalog entry.'
+      },
+      {
+        q: 'How does the website establish trust with international export buyers?',
+        a: 'By showcasing ISO quality certifications, CE conformity badges, export packing procedures, and a track record of international industrial installations.'
+      }
+    ],
     
     seo: {
-      title: 'Weldtech Solutions Industrial Website Design | Rudrifix',
+      title: 'Industrial Website Design & Development | Weldtech Case Study',
       description: 'Industrial engineering and welding machinery B2B corporate website design and development case study for Weldtech Solutions by Rudrifix.',
       primaryKeyword: 'industrial website design and development',
-      secondaryKeywords: ['B2B manufacturing web design', 'engineering company website development', 'industrial catalog website development', 'Rudrifix B2B portfolio'],
-      longTailKeywords: ['industrial welding equipment website design case study', 'machinery manufacturer B2B web development company', 'custom industrial catalog web development'],
+      secondaryKeywords: [
+        'B2B manufacturing web design',
+        'engineering company website development',
+        'industrial catalog website development',
+        'machinery manufacturer website design',
+        'heavy engineering web development',
+        'industrial equipment portal design'
+      ],
+      longTailKeywords: [
+        'industrial welding equipment website design case study',
+        'machinery manufacturer B2B web development company',
+        'custom industrial catalog web development',
+        'B2B manufacturing RFQ portal development'
+      ],
+      searchIntent: 'Commercial (Industrial manufacturers seeking heavy engineering web development and international RFQ generation)',
+      competition: 'Moderate. Differentiates through structured technical machinery catalogs and verifiable engineering certifications.',
       canonicalUrl: '/projects/weldtech-solutions'
     },
     relatedSlugs: ['veeraamtech', 'kps-logistics', 'zyninfo']

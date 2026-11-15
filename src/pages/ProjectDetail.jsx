@@ -26,7 +26,9 @@ import {
   Target, 
   AlertCircle,
   Clock,
-  Compass
+  Compass,
+  Cpu,
+  HelpCircle
 } from 'lucide-react';
 
 export default function ProjectDetail() {
@@ -107,6 +109,44 @@ export default function ProjectDetail() {
     }
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": siteUrl
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Projects",
+        "item": `${siteUrl}/projects`
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": project.name,
+        "item": fullPageUrl
+      }
+    ]
+  };
+
+  const faqSchema = project.faqs && project.faqs.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": project.faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
+      }
+    }))
+  } : null;
+
   const breadcrumbs = [
     { label: 'Projects', href: '/projects' },
     { label: project.name, href: `/projects/${project.slug}` }
@@ -159,7 +199,7 @@ export default function ProjectDetail() {
         canonicalUrl={canonicalUrl}
         image={imageUrl}
         type="article"
-        schemas={[projectSchema]}
+        schemas={[projectSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : [])]}
       />
 
       {/* ── SECTION A: Project Hero Section ── */}
@@ -447,7 +487,45 @@ export default function ProjectDetail() {
         </div>
       </section>
 
-      {/* ── SECTION E: Responsive Design Showcase ── */}
+      {/* ── SECTION E: Technology Stack ── */}
+      {project.technologies && project.technologies.length > 0 && (
+        <section className="py-12 sm:py-16 bg-white border-y border-slate-200/70">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
+                <Cpu size={13} />
+                Engineering Architecture
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-4">
+                Technology Stack for {project.name}
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Rudrifix selected a modern, production-grade technology stack calibrated for speed, cross-device compatibility, and high search engine crawlability.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {project.technologies.map((tech, i) => (
+                <div key={i} className="p-5 rounded-2xl bg-[#F8FAFC] border border-slate-200/80 hover:border-blue-300 transition-colors flex items-start gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm shrink-0">
+                    <Code2 size={18} />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-slate-900 text-sm sm:text-base mb-1">
+                      {tech.name}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {tech.role}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── SECTION F: Responsive Design Showcase ── */}
       <section className="py-12 sm:py-16 md:py-20 bg-white border-b border-slate-200/70">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-12">
@@ -505,6 +583,52 @@ export default function ProjectDetail() {
           </div>
         </div>
       </section>
+
+      {/* ── SECTION G: Rudrifix Services Implemented (Internal Linking) ── */}
+      {project.relatedServices && project.relatedServices.length > 0 && (
+        <section className="py-12 sm:py-16 md:py-20 bg-slate-50 border-b border-slate-200/70">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-3">
+                <Sparkles size={13} />
+                Rudrifix Capabilities
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-3">
+                Services Provided for This Project
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Explore the specialized digital engineering and strategic design services Rudrifix deployed for {project.name}.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {project.relatedServices.map((service, i) => (
+                <Link
+                  key={i}
+                  to={service.path}
+                  className="p-6 rounded-2xl bg-white border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all group flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm mb-4 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                      <ArrowRight size={18} className="transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                    <h3 className="font-bold text-slate-900 text-base mb-2 group-hover:text-blue-600 transition-colors">
+                      {service.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-6">
+                      {service.reason}
+                    </p>
+                  </div>
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 group-hover:text-blue-700 pt-3 border-t border-slate-100">
+                    <span>Explore {service.name}</span>
+                    <ArrowRight size={13} className="transition-transform group-hover:translate-x-1" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── SECTION G: Design & Development Process ── */}
       <section className="py-12 sm:py-16 md:py-20">
@@ -582,6 +706,45 @@ export default function ProjectDetail() {
           </div>
         </div>
       </section>
+
+      {/* ── SECTION: Project-Specific FAQs (SEO & Topical Authority) ── */}
+      {project.faqs && project.faqs.length > 0 && (
+        <section className="py-12 sm:py-16 md:py-20 bg-slate-50 border-b border-slate-200/70">
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-10">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider mb-3">
+                <HelpCircle size={13} />
+                Frequently Asked Questions
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-3">
+                Questions About {project.name}'s Web Project
+              </h2>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                Real engineering decisions, design choices, and business solutions implemented by Rudrifix for {project.name}.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              {project.faqs.map((faq, i) => (
+                <div 
+                  key={i} 
+                  className="rounded-2xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-sm hover:border-slate-300 transition-colors"
+                >
+                  <h3 className="font-bold text-slate-900 text-sm sm:text-base mb-2.5 flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-lg bg-blue-100 text-blue-700 text-xs flex items-center justify-center font-bold shrink-0 mt-0.5">
+                      Q
+                    </span>
+                    <span>{faq.q}</span>
+                  </h3>
+                  <div className="pl-9 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {faq.a}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── SECTION I: Related Projects Section ── */}
       {relatedProjects.length > 0 && (
