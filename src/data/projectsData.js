@@ -858,7 +858,7 @@ export const projectsData = {
     category: 'Tech & SaaS',
     tag: 'IT & Software',
     techTags: ['React.js', 'Tailwind CSS', 'Vite', 'SaaS Architecture', 'Cloudflare Pages'],
-    link: 'https://zyninfo-website.pages.dev/',
+    link: 'https://www.zyninfo.in',
     image: '/zyninfo.webp',
     imageAlt: 'Zyninfo digital innovation and software consulting website developed by Rudrifix',
     headline: 'Modern IT Consulting & Software Engineering Portal Development for ZYNINFO',
