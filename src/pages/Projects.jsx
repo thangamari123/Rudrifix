@@ -2,11 +2,34 @@ import React, { useEffect, useState } from 'react';
 import SEO from '../components/SEO';
 import { buildWebPageSchema } from '../utils/schemaBuilders';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, ArrowRight, Zap, ShieldCheck } from 'lucide-react';
+import { ExternalLink, ArrowRight, Zap, CheckCircle2, Layers, BarChart3 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getAllProjects } from '../data/projectsData';
 
-const projects = getAllProjects();
+const projectOrder = [
+  'kps-logistics',
+  'rspl-internet',
+  'tooth-and-smile',
+  'veeraamtech',
+  'rastime',
+  'doodo-designs',
+  'zyninfo',
+  'weldtech-solutions',
+  'srinivasa-tour',
+  'yes-wellness-studio',
+  'aanandha-fertility',
+  'arun-ortho',
+  'sairam-dental',
+];
+
+const projects = [...getAllProjects()].sort((a, b) => {
+  const indexA = projectOrder.indexOf(a.slug);
+  const indexB = projectOrder.indexOf(b.slug);
+  if (indexA === -1 && indexB === -1) return 0;
+  if (indexA === -1) return 1;
+  if (indexB === -1) return -1;
+  return indexA - indexB;
+});
 
 const categories = [
   'All',
@@ -19,6 +42,27 @@ const categories = [
   'Hardware & B2B',
   'Salon & Lifestyle',
 ];
+
+const matchesCategory = (project, category) => {
+  if (category === 'All') return true;
+  if (category === 'Logistics & Supply Chain') {
+    return project.category === 'Logistics & Supply Chain' || project.category === 'Logistics';
+  }
+  return project.category === category;
+};
+
+const industryStats = categories
+  .filter((cat) => cat !== 'All')
+  .map((cat) => {
+    const count = projects.filter((p) => matchesCategory(p, cat)).length;
+    return {
+      name: cat,
+      count,
+      percentage: projects.length > 0 ? Math.round((count / projects.length) * 100) : 0,
+    };
+  })
+  .filter((item) => item.count > 0)
+  .sort((a, b) => b.count - a.count);
 
 function ProjectCard({ project }) {
   return (
@@ -146,14 +190,7 @@ export default function Projects() {
     buildWebPageSchema(pageTitle, pageDescription, "https://rudrifix.com/projects")
   ];
 
-  const filteredProjects = activeCategory === 'All'
-    ? projects
-    : projects.filter((p) => {
-        if (activeCategory === 'Logistics & Supply Chain') {
-          return p.category === 'Logistics & Supply Chain' || p.category === 'Logistics';
-        }
-        return p.category === activeCategory;
-      });
+  const filteredProjects = projects.filter((p) => matchesCategory(p, activeCategory));
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-gray-900">
@@ -201,6 +238,123 @@ export default function Projects() {
         </div>
       </section>
 
+      {/* Completed Projects Dashboard (Total & Industry-Wise) */}
+      <section className="py-2 sm:py-4 relative z-10" aria-label="Completed Projects Dashboard">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
+          <div className="bg-white rounded-xl sm:rounded-2xl border border-slate-200/80 shadow-sm p-3 sm:p-5 md:p-6 mb-3 sm:mb-5">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 items-stretch">
+              {/* Total Summary Column */}
+              <div className="lg:col-span-4 flex flex-col justify-between gap-2.5 sm:gap-3.5">
+                <div className="flex items-center justify-between">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-blue-600">
+                    <BarChart3 size={14} />
+                    <span>Project Dashboard</span>
+                  </div>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <CheckCircle2 size={11} />
+                    100% Live
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setActiveCategory('All')}
+                    className={`text-left p-2.5 sm:p-3.5 rounded-xl border transition-all ${
+                      activeCategory === 'All'
+                        ? 'bg-blue-600 text-white border-blue-600 shadow-sm shadow-blue-600/20'
+                        : 'bg-[#F8FAFC] text-slate-900 border-slate-200/80 hover:border-blue-300'
+                    }`}
+                  >
+                    <span
+                      className={`text-[10px] sm:text-[11px] font-bold uppercase tracking-wider block ${
+                        activeCategory === 'All' ? 'text-blue-100' : 'text-slate-500'
+                      }`}
+                    >
+                      Completed
+                    </span>
+                    <div className="text-2xl sm:text-3xl font-black leading-tight mt-0.5">
+                      {projects.length}
+                    </div>
+                    <span
+                      className={`text-[10px] sm:text-[11px] font-semibold block ${
+                        activeCategory === 'All' ? 'text-blue-100' : 'text-slate-500'
+                      }`}
+                    >
+                      Total Projects
+                    </span>
+                  </button>
+
+                  <div className="p-2.5 sm:p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200/80 flex flex-col justify-between">
+                    <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 block">
+                      Industries
+                    </span>
+                    <div className="text-2xl sm:text-3xl font-black text-slate-900 leading-tight mt-0.5">
+                      {industryStats.length}
+                    </div>
+                    <span className="text-[10px] sm:text-[11px] font-semibold text-slate-500 flex items-center gap-1">
+                      <Layers size={10} className="text-blue-600" />
+                      Active Sectors
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Industry-Wise Breakdown */}
+              <div className="lg:col-span-8 flex flex-col justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-1.5 mb-2 sm:mb-2.5">
+                  <h2 className="text-xs sm:text-sm md:text-base font-black text-slate-900">
+                    Industry-Wise Projects
+                  </h2>
+                  <span className="text-[11px] sm:text-xs font-semibold text-slate-500">
+                    Showing <strong className="text-slate-900">{filteredProjects.length}</strong>/{projects.length} ({activeCategory})
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-2.5">
+                  {industryStats.map((item) => {
+                    const isSelected = activeCategory === item.name;
+                    return (
+                      <button
+                        key={item.name}
+                        type="button"
+                        onClick={() => setActiveCategory(isSelected ? 'All' : item.name)}
+                        className={`text-left p-2 sm:p-2.5 rounded-lg sm:rounded-xl border transition-all ${
+                          isSelected
+                            ? 'bg-blue-50 border-blue-400 shadow-xs'
+                            : 'bg-[#F8FAFC] border-slate-200/80 hover:border-slate-300 hover:bg-white'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-1.5 mb-1">
+                          <span className="text-[11px] sm:text-xs font-bold text-slate-800 truncate" title={item.name}>
+                            {item.name}
+                          </span>
+                          <span
+                            className={`text-[10px] sm:text-xs font-black px-1.5 py-0.5 rounded shrink-0 leading-none ${
+                              isSelected ? 'bg-blue-600 text-white' : 'bg-white text-slate-900 border border-slate-200'
+                            }`}
+                          >
+                            {item.count}
+                          </span>
+                        </div>
+                        <div className="w-full h-1 sm:h-1.5 rounded-full bg-slate-200/80 overflow-hidden">
+                          <div
+                            className={`h-full rounded-full transition-all duration-300 ${
+                              isSelected ? 'bg-blue-600' : 'bg-blue-500/80'
+                            }`}
+                            style={{ width: `${Math.max(item.percentage, 12)}%` }}
+                          />
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Projects Showcase Section */}
       <section className="py-2 pb-16 sm:pb-20 md:pb-24 relative z-10">
         <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
@@ -208,14 +362,7 @@ export default function Projects() {
           {/* Category Filter Tabs with Smooth Mobile Touch Scrolling */}
           <div className="flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2 overflow-x-auto pb-3 pt-1 mb-6 sm:mb-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden -mx-3.5 px-3.5 sm:mx-0 sm:px-0 scroll-smooth">
             {categories.map((cat) => {
-              const count = cat === 'All' 
-                ? projects.length 
-                : projects.filter((p) => {
-                    if (cat === 'Logistics & Supply Chain') {
-                      return p.category === 'Logistics & Supply Chain' || p.category === 'Logistics';
-                    }
-                    return p.category === cat;
-                  }).length;
+              const count = projects.filter((p) => matchesCategory(p, cat)).length;
               const isActive = activeCategory === cat;
               return (
                 <button

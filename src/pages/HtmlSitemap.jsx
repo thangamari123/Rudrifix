@@ -11,6 +11,7 @@ const sitemapData = [
       { name: 'Home', href: '/' },
       { name: 'All Services', href: '/services' },
       { name: 'Projects Portfolio', href: '/projects' },
+      { name: 'MSME Udyam Registration', href: '/msme-registration' },
       { name: 'Privacy Policy', href: '/privacy-policy' },
       { name: 'Terms & Conditions', href: '/terms-and-conditions' }
     ]

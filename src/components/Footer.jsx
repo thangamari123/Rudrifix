@@ -19,6 +19,7 @@ const footerLinks = {
     { name: 'Contact', href: '/contact' },
   ],
   legal: [
+    { name: 'MSME Registration', href: '/msme-registration' },
     { name: 'Privacy Policy', href: '/privacy-policy' },
     { name: 'Terms & Conditions', href: '/terms-and-conditions' }
   ],

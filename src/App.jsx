@@ -11,10 +11,9 @@ const Services = lazy(() => import('./components/Services'))
 const WhyChooseUs = lazy(() => import('./components/WhyChooseUs'))
 const Process = lazy(() => import('./components/Process'))
 const Portfolio = lazy(() => import('./components/Portfolio'))
-const BusinessAudit = lazy(() => import('./components/BusinessAudit'))
-const BudgetPlanner = lazy(() => import('./components/BudgetPlanner'))
 const Contact = lazy(() => import('./components/Contact'))
 const CallToAction = lazy(() => import('./components/CallToAction'))
+const MsmeTrustSection = lazy(() => import('./components/MsmeTrustSection'))
 const Footer = lazy(() => import('./components/Footer'))
 const WhatsAppButton = lazy(() => import('./components/WhatsAppButton'))
 const FloatingContactBar = lazy(() => import('./components/FloatingContactBar'))
@@ -23,6 +22,7 @@ const FloatingContactBar = lazy(() => import('./components/FloatingContactBar'))
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
 const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'))
 const HtmlSitemap = lazy(() => import('./pages/HtmlSitemap'))
+const MsmeRegistration = lazy(() => import('./pages/MsmeRegistration'))
 
 /* ── Work / Projects Page ── */
 const Projects = lazy(() => import('./pages/Projects'))
@@ -101,12 +101,11 @@ function HomePage() {
   return (
     <>
       <Hero />
-      <Suspense fallback={<SectionFallback />}><BusinessAudit /></Suspense>
       <Suspense fallback={<SectionFallback />}><Services /></Suspense>
       <Suspense fallback={<SectionFallback />}><WhyChooseUs /></Suspense>
+      <Suspense fallback={<SectionFallback />}><MsmeTrustSection /></Suspense>
       <Suspense fallback={<SectionFallback />}><Portfolio /></Suspense>
       <Suspense fallback={<SectionFallback />}><Process /></Suspense>
-      <Suspense fallback={<SectionFallback />}><BudgetPlanner /></Suspense>
       <Suspense fallback={<SectionFallback />}><Contact /></Suspense>
       <Suspense fallback={<SectionFallback />}><CallToAction /></Suspense>
     </>
@@ -126,6 +125,7 @@ function App() {
             {/* Static Pages */}
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+            <Route path="/msme-registration" element={<MsmeRegistration />} />
             <Route path="/sitemap" element={<HtmlSitemap />} />
             <Route path="/locations-directory" element={<LocalSeoIndex />} />
             <Route path="/location/:citySlug" element={<CityDirectory />} />
