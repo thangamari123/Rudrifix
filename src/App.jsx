@@ -103,9 +103,9 @@ function HomePage() {
       <Hero />
       <Suspense fallback={<SectionFallback />}><Services /></Suspense>
       <Suspense fallback={<SectionFallback />}><WhyChooseUs /></Suspense>
-      <Suspense fallback={<SectionFallback />}><MsmeTrustSection /></Suspense>
       <Suspense fallback={<SectionFallback />}><Portfolio /></Suspense>
       <Suspense fallback={<SectionFallback />}><Process /></Suspense>
+      <Suspense fallback={<SectionFallback />}><MsmeTrustSection /></Suspense>
       <Suspense fallback={<SectionFallback />}><Contact /></Suspense>
       <Suspense fallback={<SectionFallback />}><CallToAction /></Suspense>
     </>
